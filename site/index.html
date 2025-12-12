@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mağazalar – Yenioğlu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ---- GENEL ---- */
+:root{
+    --dblue:#00072D;
+    --white:#ffffff;
+    --green:#25D366;
+}
+
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:#ffffff;
+}
+
+/* Premium blur arka plan */
+.premium-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+}
+.premium-bg span {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.55;
+    animation: float 16s infinite alternate ease-in-out;
+    transform: translate(-50%, -50%);
+}
+.premium-bg span:nth-child(1){ top:20%; left:15%; background:rgba(140,170,255,0.9); }
+.premium-bg span:nth-child(2){ top:70%; left:80%; background:rgba(255,200,245,0.9); animation-duration:22s; }
+.premium-bg span:nth-child(3){ top:50%; left:50%; background:rgba(255,240,200,0.9); animation-duration:18s; }
+
+@keyframes float {
+    0% { transform: translate(-50%, -50%) scale(1); filter:blur(110px); }
+    50% { transform: translate(-55%, -45%) scale(1.15); filter:blur(130px); }
+    100% { transform: translate(-45%, -55%) scale(0.92); filter:blur(100px); }
+}
+
+/* ---- KART SİSTEMİ ---- */
+.wrapper{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:20px;
+    max-width:1500px;
+    margin:auto;
+}
+
+.card{
+    width:100%;
+    max-width:420px;
+    background:white;
+    border:2px solid var(--dblue);
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* Logo kutusu */
+.logo-box{
+    background:linear-gradient(135deg,#00072D,#00124d);
+    text-align:center;
+    padding:20px;
+}
+.logo-box span{
+    font-size:26px;
+    font-weight:700;
+    color:white;
+}
+
+/* Slider */
+.slider{
+    position:relative;
+    overflow:hidden;
+    width:100%;
+    background:#eee;
+    border-bottom:2px solid var(--dblue);
+}
+.slides{
+    display:flex;
+    transition:transform .3s ease;
+}
+.slides img{
+    width:100%;
+    height:auto;
+    flex-shrink:0;
+}
+.arrow{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:38px;height:38px;
+    background:white;
+    border-radius:50%;
+    border:1px solid #ccc;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    font-size:22px;
+}
+.arrow.left{ left:10px; }
+.arrow.right{ right:10px; }
+.dots{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    padding:10px 0;
+}
+.dot{
+    width:10px;height:10px;border-radius:50%;
+    background:#ccc;border:1px solid var(--dblue);
+    cursor:pointer;
+}
+.dot.active{ background:var(--dblue); }
+
+/* Kart içi */
+.info{
+    padding:14px;
+    text-align:center;
+}
+.info h2{ font-size:24px; margin:8px 0 4px; font-weight:700; }
+.person{ font-weight:600; margin:4px 0; }
+
+.btns{
+    display:flex; justify-content:center;
+    gap:10px; padding:10px 0 16px;
+}
+.btn{
+    background:var(--dblue);
+    color:white;
+    padding:10px 16px;
+    border-radius:10px;
+    font-weight:600;
+    text-decoration:none;
+}
+.btn.whatsapp{ background:var(--green); }
+
+.map-area{
+    padding:14px;
+    text-align:center;
+    border-top:2px solid var(--dblue);
+}
+.map-area a{
+    display:block;
+    margin:8px 0;
+    font-weight:600;
+    color:var(--dblue);
+    text-decoration:none;
+}
+
+.review-area{
+    text-align:center;
+    padding-bottom:16px;
+}
+.review-area .btn{
+    background:#ffb100;
+    color:black;
+}
+
+/* HAKKIMIZDA */
+.about-section{
+    width:100%;
+    margin-top:50px;
+    padding:40px 20px;
+    display:flex;
+    justify-content:center;
+}
+.about-content{
+    max-width:900px;
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(10px);
+    padding:30px;
+    border-radius:16px;
+    border:2px solid rgba(0,0,0,0.08);
+    box-shadow:0 8px 20px rgba(0,0,0,0.05);
+}
+.about-content h2{
+    text-align:center;
+    font-size:28px;
+    font-weight:700;
+    color:var(--dblue);
+}
+.about-content p{
+    font-size:17px;
+    line-height:1.6;
+    margin:12px 0;
+    color:#333;
+}
+.final-text{
+    font-weight:700;
+    color:var(--dblue);
+    text-align:center;
+    margin-top:16px;
+}
+
+/* ---- MOBİL TAM DÜZELTME ---- */
+@media(max-width:768px){
+    .wrapper{ flex-direction:column; align-items:center; }
+    .card{ max-width:100%; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ★ PREMIUM ARKA PLAN ★ -->
+<div class="premium-bg">
+    <span></span><span></span><span></span>
+</div>
+
+<div class="wrapper">
+
+<!-- ====== DİVANEV ====== -->
+<div class="card">
+    <div class="logo-box"><span>DİVANEV</span></div>
+
+    <div class="slider" data-slider="1">
+        <div class="slides">
+            <img src="divanev1.jpeg">
+            <img src="divanev2.jpeg">
+            <img src="divanev3.jpeg">
+        </div>
+        <div class="arrow left">‹</div>
+        <div class="arrow right">›</div>
+        <div class="dots"></div>
+    </div>
+
+    <div class="info">
+        <h2>DİVANEV</h2>
+        <div class="person">👤 Veli Genç — 0554 354 6464</div>
+        <div class="person">👤 Bahar Toraman — 0552 864 4808</div>
+    </div>
+
+    <div class="btns">
+        <a class="btn" href="tel:05543546464">Ara</a>
+        <a class="btn whatsapp" href="https://wa.me/905543546464">WhatsApp</a>
+        <a class="btn instagram" href="https://www.instagram.com/divanev_yenioglumarmaris">Instagram</a>
+    </div>
+
+    <div class="map-area">
+        <div style="font-weight:700;">📍 Konum Bilgisi</div>
+        <a href="https://maps.app.goo.gl/iWyg1kwUGnbvxCc66">Google Maps ile Aç</a>
+        <a href="https://maps.apple/p/AL5dbIwtstypX_">Apple Maps ile Aç</a>
+    </div>
+
+    <div class="review-area">
+        <a class="btn" href="https://www.google.com/search?q=Divanev+Marmaris">⭐ Bizi Değerlendir</a>
+    </div>
+</div>
+
+<!-- ====== YENİOĞLU ÇEYİZ ====== -->
+<div class="card">
+    <div class="logo-box"><span>YENİOĞLU ÇEYİZ</span></div>
+
+    <div class="slider" data-slider="2">
+        <div class="slides">
+            <img src="resim1.jpeg">
+            <img src="resim2.jpeg">
+            <img src="resim3.jpeg">
+        </div>
+        <div class="arrow left">‹</div>
+        <div class="arrow right">›</div>
+        <div class="dots"></div>
+    </div>
+
+    <div class="info">
+        <h2>YENİOĞLU ÇEYİZ</h2>
+        <div class="person">👤 Ali Yenioğlu — 0546 850 1014</div>
+        <div class="person">👤 Ayşegül Aslan — 0552 136 9848</div>
+    </div>
+
+    <div class="btns">
+        <a class="btn" href="tel:05468501014">Ara</a>
+        <a class="btn whatsapp" href="https://wa.me/905468501014">WhatsApp</a>
+    </div>
+
+    <div class="map-area">
+        <div style="font-weight:700;">📍 Konum Bilgisi</div>
+        <a href="https://maps.app.goo.gl/P3vhnWexH1tFxXEy6">Google Maps ile Aç</a>
+        <a href="https://maps.apple/p/zdxNeugbYGHrIb">Apple Maps ile Aç</a>
+    </div>
+
+    <div class="review-area">
+        <a class="btn" href="https://www.google.com/search?q=Yenioğlu+Çeyiz+Marmaris">⭐ Bizi Değerlendir</a>
+    </div>
+</div>
+
+<!-- ====== YATAŞ BEDDING ====== -->
+<div class="card">
+    <div class="logo-box"><span>YATAŞ BEDDİNG</span></div>
+
+    <div class="slider" data-slider="3">
+        <div class="slides">
+            <img src="yatas1.jpeg">
+            <img src="yatas2.jpeg">
+            <img src="yatas3.jpeg">
+            <img src="yatas4.jpeg">
+        </div>
+        <div class="arrow left">‹</div>
+        <div class="arrow right">›</div>
+        <div class="dots"></div>
+    </div>
+
+    <div class="info">
+        <h2>YATAŞ BEDDİNG</h2>
+        <div class="person">👤 Ali Yenioğlu — 0546 850 1014</div>
+        <div class="person">📞 Mağaza Tel — 0252 413 82 25</div>
+    </div>
+
+    <div class="btns">
+        <a class="btn" href="tel:02524138225">Ara</a>
+        <a class="btn whatsapp" href="https://wa.me/902524138225">WhatsApp</a>
+        <a class="btn instagram" href="https://www.instagram.com/yatasbedding_marmaris">Instagram</a>
+    </div>
+
+    <div class="map-area">
+        <div style="font-weight:700;">📍 Konum Bilgisi</div>
+        <a href="https://maps.app.goo.gl/TvjAzXek3NRwptk88">Google Maps ile Aç</a>
+        <a href="https://maps.apple/p/k~07XnbiYFCTrG">Apple Maps ile Aç</a>
+    </div>
+
+    <div class="review-area">
+        <a class="btn" href="https://www.google.com/search?q=Yataş+Bedding+Marmaris">⭐ Bizi Değerlendir</a>
+    </div>
+</div>
+
+</div>
+
+<!-- ==================================================================== -->
+<!-- ==== Tüm sliderları bağımsız çalıştıran gelişmiş JS Kod Bloğu ====== -->
+<!-- ==================================================================== -->
+<script>
+document.querySelectorAll(".slider").forEach((slider)=>{
+    const slides = slider.querySelector(".slides");
+    const images = slides.children.length;
+    const dotsContainer = slider.querySelector(".dots");
+    let index = 0;
+
+    /* Dot oluştur */
+    for(let i=0;i<images;i++){
+        let d=document.createElement("div");
+        d.className="dot"+(i===0?" active":"");
+        d.dataset.id=i;
+        dotsContainer.appendChild(d);
+    }
+
+    const dots = dotsContainer.querySelectorAll(".dot");
+
+    function show(i){
+        index = Math.max(0, Math.min(i, images-1));
+        slides.style.transform = "translateX(" + (-index * 100) + "%)";
+        dots.forEach(dot=>dot.classList.remove("active"));
+        dots[index].classList.add("active");
+    }
+
+    slider.querySelector(".arrow.left").onclick = ()=> show(index-1);
+    slider.querySelector(".arrow.right").onclick = ()=> show(index+1);
+    dots.forEach(dot=>dot.onclick = ()=> show(parseInt(dot.dataset.id)));
+});
+</script>
+
+<!-- ====================== HAKKIMIZDA BÖLÜMÜ ====================== -->
+<section class="about-section">
+    <div class="about-content">
+        <h2>Hakkımızda</h2>
+
+        <p>
+       Yenioğlu ailesi olarak yolculuğumuza yıllar önce seyyarlıktan, köy köy gezerek ve pazarlarda ürün satarak başladık. Emeğe, dürüstlüğe ve müşteri memnuniyetine dayanan bu mütevazı başlangıç, bugün güvenin, hizmet kalitesinin ve çeşitliliğin ön planda olduğu modern bir mağazacılık anlayışına dönüştü.
+Bugün hâlâ ilk günkü heyecanımızla; garanti, kalite ve samimiyeti bir arada sunarak hizmet vermeye devam ediyoruz.
+        </p>
+
+        <p>
+            <strong>Yataş Bedding</strong>, Uyku sağlığı ve konforu konusunda Türkiye’nin en güçlü markalarından biri olan Yataş Bedding ile müşterilerimize; yatak, baza, başlık ve uyku ürünlerinde bilimsel çözümler ve yüksek kalite sunuyoruz. Amacımız, her eve en doğru uyku deneyimini taşımak.
+        </p>
+
+        <p>
+            <strong>Divanev</strong>, Modern çizgilerle tasarlanmış, dayanıklı ve şık mobilyalarıyla Divanev; salon, yatak odası, genç odası ve yemek gruplarında geniş bir ürün yelpazesi sunuyor. Müşterilerimize yaşam alanlarını en estetik ve fonksiyonel şekilde tamamlayacak çözümler sağlıyoruz..
+        </p>
+
+        <p>
+            <strong>Yenioğlu Çeyiz</strong>, Evinize dair her şey…
+Günlük ihtiyaçlardan şık ev dekorasyon ürünlerine, mutfaktan tekstile kadar uzanan geniş ürün çeşitliliğimizle, her eve dokunan sıcak bir çeyiz alışverişi deneyimi sunuyoruz.
+        </p>
+
+        <p class="final-text">
+         Geçmişten gelen tecrübemiz, bugün sunduğumuz profesyonel hizmet anlayışı ve geleceğe olan güvenimizle; siz değerli müşterilerimize en iyisini sunmak için çalışıyoruz.
+        </p>
+    </div>
+</section>
+
+</body>
+</html>
